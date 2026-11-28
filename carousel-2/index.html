@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كاروسيل حرب الاغتيالات</title>
+<style>
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-400.ttf);font-weight:400}
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-600.ttf);font-weight:600}
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-700.ttf);font-weight:700}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-400.ttf);font-weight:400}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-500.ttf);font-weight:500}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-600.ttf);font-weight:600}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-700.ttf);font-weight:700}
+:root{--navy:#102A62;--night:#071530;--royal:#2F5089;--sky:#5D7FB8;--steel:#939FAD;--silver:#E9EDF3;
+  --h:"Readex",sans-serif;--b:"Plex",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;font-family:var(--b)}
+
+/* الخلفية: فجر فضي أعلى اليمين ← سماوي ← ملكي (على طريقة 360 بألوان رام) */
+.slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:var(--navy);
+  background:
+    radial-gradient(1000px 760px at 95% 0%,#F6F8FC 0%,rgba(246,248,252,.85) 30%,rgba(246,248,252,0) 70%),
+    linear-gradient(165deg,#C3D2EC 0%,#8FA9D6 38%,#5D7FB8 70%,#3E62A0 100%)}
+.slide > *{position:absolute}
+
+/* صورة "مقصوصة" بالدمج: الخلفية الفاتحة للصورة تذوب في التدرج */
+.cut{left:0;right:0;background-repeat:no-repeat;mix-blend-mode:multiply;filter:contrast(1.08) saturate(.95);
+  -webkit-mask:radial-gradient(68% 68% at 50% 60%,#000 42%,transparent 96%);mask:radial-gradient(68% 68% at 50% 60%,#000 42%,transparent 96%)}
+
+.pill{left:64px;top:56px;background:var(--night);color:#fff;font-family:var(--h);font-weight:400;font-size:34px;
+  padding:10px 34px 14px;border-radius:30px;direction:ltr;letter-spacing:1px}
+.logo{right:64px;top:52px;height:120px}
+
+/* لوح زجاجي فاتح */
+.panel{left:48px;right:48px;border-radius:44px;padding:44px 46px 46px;z-index:2;
+  background:linear-gradient(150deg,rgba(255,255,255,.90),rgba(244,246,250,.80));
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  box-shadow:0 22px 50px rgba(16,42,98,.20)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:linear-gradient(to bottom left,#fff,rgba(255,255,255,.2) 50%,rgba(255,255,255,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+.ttl{font-family:var(--h);font-weight:700;font-size:54px;line-height:1.3;color:var(--royal);margin-bottom:20px}
+.jp{font-family:var(--b);font-weight:500;font-size:35px;line-height:1.6;color:#14244A}
+.jp b{font-weight:700;color:var(--navy)}
+.jp .jl{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
+.jp .jl.last{text-align-last:right}
+.hook{font-family:var(--h);font-weight:700;font-size:42px;color:var(--navy);margin-top:26px}
+
+.src{right:64px;bottom:52px;display:flex;align-items:center;gap:14px;z-index:3}
+.src .ic{width:52px;height:52px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+.src .ic svg{width:26px;height:26px}
+.src .cap{border:2px solid #fff;border-radius:30px;padding:6px 26px 9px;color:#fff;font-size:24px;font-weight:500}
+
+/* ===== الغلاف ===== */
+.cv-card{left:80px;right:80px;top:200px;border-radius:52px;padding:44px 50px 54px;z-index:2;
+  background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(240,244,250,.86));
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 26px 60px rgba(16,42,98,.25)}
+.cv-top{display:flex;justify-content:flex-start;align-items:center;gap:14px;margin-bottom:26px}
+.cv-tag{background:linear-gradient(150deg,#5D7FB8,#2F5089 60%,#203f78);color:#fff;font-family:var(--h);font-weight:400;font-size:28px;padding:8px 30px 12px;border-radius:30px}
+.cv-arr{width:56px;height:56px;border-radius:50%;border:2px solid var(--royal);display:flex;align-items:center;justify-content:center}
+.cv-arr svg{width:28px;height:28px}
+.tbi{display:flex;flex-direction:column;align-items:stretch}
+.ln{font-family:var(--h);font-weight:700;font-size:68px;line-height:1.32;white-space:nowrap;text-align:center;color:var(--navy)}
+.ln .k{display:inline-block}
+.ln.hi .k{color:var(--royal)}
+.swipe{left:50%;transform:translateX(-50%);bottom:150px;z-index:3;display:flex;align-items:center;gap:18px;padding:10px 30px 10px 12px;border-radius:999px;
+  font-family:var(--h);font-weight:600;font-size:30px;color:#fff;background:rgba(7,21,48,.55);border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(20px)}
+.swipe .a{order:2;width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.swipe .a svg{width:28px;height:28px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z M14 3.5v4h4 M9 11.5h6 M9 14.5h6 M9 17.5h4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<!-- ================= 1. الغلاف ================= -->
+<section class="slide" id="s1">
+  <div class="cut" style="top:470px;height:970px;background-image:url(ai/cover.jpg);background-size:auto 1100px;background-position:center 85%"></div>
+  <div class="pill">1/6</div>
+  <img class="logo" src="assets/logo-navy-full.png" alt="رام">
+  <div class="cv-card">
+    <div class="cv-top">
+      <span class="cv-tag">المشهد العسكري</span>
+      <span class="cv-arr"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="#2F5089" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="tbi">
+      <div class="ln"><span class="k">هل نحن أمام حرب اغتيالات</span></div>
+      <div class="ln hi"><span class="k">أم استراتيجية لإعادة تشكيل</span></div>
+      <div class="ln"><span class="k">الواقع الأمني في غزة؟</span></div>
+    </div>
+  </div>
+  <div class="swipe"><span>اسحب الآن</span><span class="a"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  <div class="src"><span class="ic"><svg><use href="#doc"/></svg></span><span class="cap">قراءة: رامي أبو زبيدة · محلل للشؤون العسكرية</span></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="slide" id="s2">
+  <div class="cut" style="top:860px;height:600px;background-image:url(ai/s2.jpg);background-size:auto 760px;background-position:center 75%"></div>
+  <div class="pill">2/6</div>
+  <img class="logo" src="assets/logo-navy-full.png" alt="رام">
+  <div class="panel" style="top:200px">
+    <div class="ttl">من اغتيال الأشخاص إلى تفكيك المنظومات</div>
+    <div class="jp">في التفكير الأمني الإسرائيلي، لا تعد عملية اغتيال المسؤول الأمني استهدافاً لشخصه فقط، بل <b>فرصة لإحداث خلل في المنظومة</b> التي يمثلها. فاستهداف القيادات المتكرر يهدف إلى <b>إرباك القيادة والسيطرة</b>، واستنزاف الخبرات، وإحداث فجوات بين المستويات القيادية والميدانية. والخطورة لا تكمن في سقوط القائد وحده، بل في <b>الأثر التراكمي</b> الذي تتركه هذه العمليات على قدرة المؤسسة على الاستمرار وأداء وظائفها.</div>
+    <div class="hook">فما الرسالة التي يحملها الاغتيال؟</div>
+  </div>
+  <div class="src"><span class="ic"><svg><use href="#doc"/></svg></span><span class="cap">تحليل: رامي أبو زبيدة</span></div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="slide" id="s3">
+  <div class="cut" style="top:840px;height:620px;background-image:url(ai/s3.jpg);background-size:auto 700px;background-position:center 60%"></div>
+  <div class="pill">3/6</div>
+  <img class="logo" src="assets/logo-navy-full.png" alt="رام">
+  <div class="panel" style="top:200px">
+    <div class="ttl">الاغتيال بوصفه رسالة استخبارية ونفسية</div>
+    <div class="jp">الاغتيال في الحسابات الإسرائيلية يتجاوز البعد العسكري المباشر؛ فهو يحمل <b>رسالة استخبارية ونفسية</b> مفادها أن <b>الوصول إلى القيادات ممكن</b>، وأن منظومة الرصد والاستهداف قادرة على اختراق دوائر يفترض أنها محمية. ومن خلال تكرار هذه العمليات، تسعى إسرائيل إلى <b>توسيع الشعور بالانكشاف</b>، وزرع الشكوك داخل المؤسسات، وتحويل الخوف من الاختراق إلى عامل يستهلك الثقة ويؤثر في تماسك المنظومة.</div>
+    <div class="hook">وكيف ينعكس ذلك على المجتمع؟</div>
+  </div>
+  <div class="src"><span class="ic"><svg><use href="#doc"/></svg></span><span class="cap">تحليل: رامي أبو زبيدة</span></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="slide" id="s4">
+  <div class="pill">4/6</div>
+  <img class="logo" src="assets/logo-navy-full.png" alt="رام">
+  <div class="panel" style="top:200px">
+    <div class="ttl">صناعة الفراغ الأمني وإعادة تشكيل المجتمع</div>
+    <div class="jp">لا يمكن فصل استهداف الأجهزة الأمنية والشرطية في غزة عن تداعياته على المجتمع؛ فالشرطة ليست مجرد جهاز تابع لسلطة سياسية، بل إحدى الأدوات الأساسية لضبط الحياة اليومية وحماية الممتلكات ومواجهة الجريمة وتسوية النزاعات. ولذلك، فإن إضعاف هذه المؤسسات قد يصل إلى <b>تفكيك منظومة الضبط المجتمعي</b>، وتوسيع مساحة الفوضى، وتهيئة بيئة تسمح <b>للمليشيات العميلة</b> بفرض نفوذها.</div>
+    <div class="hook">وماذا بعد سقوط القائد؟</div>
+  </div>
+  <div class="imgcard" style="position:absolute;left:56px;right:56px;bottom:130px;height:330px;border-radius:40px;overflow:hidden;background:url(ai/s4.jpg) center 62%/cover;box-shadow:0 22px 50px rgba(7,21,48,.35)"></div>
+  <div class="src"><span class="ic"><svg><use href="#doc"/></svg></span><span class="cap">تحليل: رامي أبو زبيدة</span></div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="slide" id="s5">
+  <div class="cut" style="top:820px;height:640px;background-image:url(ai/s5.jpg);background-size:auto 680px;background-position:center 70%"></div>
+  <div class="pill">5/6</div>
+  <img class="logo" src="assets/logo-navy-full.png" alt="رام">
+  <div class="panel" style="top:200px">
+    <div class="ttl">استهداف البدائل ومنع إعادة بناء القيادة</div>
+    <div class="jp">منطق الاستنزاف الإسرائيلي لا يتوقف عند استهداف القائد، بل يقوم على محاولة <b>منع المؤسسة من استعادة توازنها</b> بعد الضربة. فعندما تتكرر عمليات الاغتيال وتطال القيادات والكوادر، تصبح عملية إعادة بناء الهيكل القيادي أكثر صعوبة، وتتراكم الفجوات التنظيمية والخبرات المفقودة. وهنا يتحول الاغتيال من عملية محدودة زمنياً إلى <b>سياسة استنزاف مستمرة</b> تستهدف قدرة المؤسسة على التجدد والتكيف.</div>
+    <div class="hook">فهل يعني ذلك تحقيق الانتصار؟</div>
+  </div>
+  <div class="src"><span class="ic"><svg><use href="#doc"/></svg></span><span class="cap">تحليل: رامي أبو زبيدة</span></div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="slide" id="s6">
+  <div class="cut" style="top:860px;height:600px;background-image:url(ai/s6.jpg);background-size:auto 700px;background-position:center 70%"></div>
+  <div class="pill">6/6</div>
+  <img class="logo" src="assets/logo-navy-full.png" alt="رام">
+  <div class="panel" style="top:200px">
+    <div class="ttl">النجاح التكتيكي لا يعني الانتصار الاستراتيجي</div>
+    <div class="jp">من الأخطاء في قراءة نتائج الاغتيالات مساواة <b>النجاح الاستخباري</b> في الوصول إلى الهدف بتحقيق <b>النتيجة الاستراتيجية</b> المطلوبة. فقد تنجح إسرائيل في تصفية قيادات مؤثرة وإرباك المؤسسات، لكن ذلك لا يعني بالضرورة انهيارها أو فقدان المجتمع قدرته على التماسك. فالمؤسسات لا تُقاس ببقاء أفرادها فقط، وإنما <b>بقدرتها على الاستمرار والتكيف</b> واستعادة وظائفها، كما أن صناعة الفراغ لا تضمن السيطرة على القوى التي ستتحرك داخله.</div>
+  </div>
+  <div class="src"><span class="ic"><svg><use href="#doc"/></svg></span><span class="cap">تحليل: رامي أبو زبيدة</span></div>
+</section>
+
+<script>
+(function(){
+  const CONNECT=/[بتثجحخسشصضطظعغفقكلمنهيئـ]/, AR=/[ؠ-ي]/;
+  // كشيدة لسطور الغلاف: تمديد الأقصر لعرض الأطول
+  function kashWord(w,n){for(let i=w.length-2;i>=1;i--){if(CONNECT.test(w[i])&&AR.test(w[i+1]))return w.slice(0,i+1)+'ـ'.repeat(n)+w.slice(i+1);}return null;}
+  function stretchSpan(sp,T){
+    const words=sp.textContent.split(' ');const idx=words.map((w,i)=>[w.length,i]).filter(x=>kashWord(words[x[1]],1)).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+    if(!idx.length)return;const cnt=idx.map(()=>0);let k=0,g=0;
+    const build=()=>words.map((w,i)=>{const j=idx.indexOf(i);return j>=0&&cnt[j]?kashWord(w,cnt[j]):w;}).join(' ');
+    while(sp.getBoundingClientRect().width<T-2&&g++<90){cnt[k%idx.length]++;k++;sp.textContent=build();}
+    if(sp.getBoundingClientRect().width>T+2){cnt[(k-1)%idx.length]--;sp.textContent=build();}
+  }
+  function cover(){document.querySelectorAll('.tbi').forEach(b=>{const s=[...b.querySelectorAll('.ln .k')];const w=s.map(x=>x.getBoundingClientRect().width);const T=Math.max(...w);s.forEach((x,i)=>{if(w[i]<T-4)stretchSpan(x,T);});});}
+
+  // تبرير الفقرات بالكشيدة مع الحفاظ على الكلمات العريضة
+  function para(el){
+    const W=el.getBoundingClientRect().width;const toks=[];
+    el.childNodes.forEach(n=>{const b=n.nodeType===1;(n.textContent).split(/\s+/).filter(Boolean).forEach(t=>toks.push({t,b}));});
+    const html=a=>a.map(o=>o.b?'<b>'+o.t+'</b>':o.t).join(' ');
+    const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';el.appendChild(probe);
+    const lines=[];let cur=[];
+    toks.forEach(o=>{probe.innerHTML=html([...cur,o]);if(probe.getBoundingClientRect().width>W&&cur.length){lines.push(cur);cur=[o];}else cur.push(o);});
+    if(cur.length)lines.push(cur);el.innerHTML='';
+    lines.forEach((ln,li)=>{const d=document.createElement('span');d.className='jl'+(li==lines.length-1?' last':'');el.appendChild(d);
+      if(li==lines.length-1){d.innerHTML=html(ln);return;}
+      const p=document.createElement('span');p.style.cssText='display:inline-block;white-space:nowrap';d.appendChild(p);
+      const cand=ln.map((o,i)=>[o.t.length,i]).filter(x=>kashWord(ln[x[1]].t,1)).sort((a,b)=>b[0]-a[0]);
+      const idx=cand.slice(0,Math.max(2,Math.ceil(cand.length*.6))).map(x=>x[1]);const cnt=idx.map(()=>0);let k=0,g=0;
+      const build=()=>html(ln.map((o,i)=>{const j=idx.indexOf(i);return j>=0&&cnt[j]?{t:kashWord(o.t,cnt[j]),b:o.b}:o;}));
+      p.innerHTML=build();
+      while(idx.length&&g++<60){const i=k%idx.length;if(cnt[i]>=4)break;cnt[i]++;k++;p.innerHTML=build();if(p.getBoundingClientRect().width>W){cnt[i]--;p.innerHTML=build();break;}}
+      d.innerHTML=p.innerHTML;});
+  }
+  document.fonts.ready.then(()=>{cover();document.querySelectorAll('.jp').forEach(para);document.body.dataset.ready=1;});
+})();
+</script>
+</body>
+</html>
