@@ -19,8 +19,12 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 /* الخلفية: فجر فضي أعلى اليمين ← سماوي ← ملكي (على طريقة 360 بألوان رام) */
 .slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:var(--navy);
   background:
-    radial-gradient(1000px 760px at 95% 0%,#F6F8FC 0%,rgba(246,248,252,.85) 30%,rgba(246,248,252,0) 70%),
-    linear-gradient(165deg,#C3D2EC 0%,#8FA9D6 38%,#5D7FB8 70%,#3E62A0 100%)}
+    radial-gradient(1000px 800px at 95% 0%,#FFFFFF 0%,rgba(255,255,255,.85) 28%,rgba(255,255,255,0) 70%),
+    radial-gradient(900px 900px at 0% 55%,rgba(110,150,225,.55),transparent 70%),
+    linear-gradient(165deg,#E3EBFA 0%,#B4C9EE 35%,#86A6DE 68%,#6A8DD0 100%)}
+/* نويز ناعم */
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.09;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .slide > *{position:absolute}
 
 /* صورة "مقصوصة" بالدمج: الخلفية الفاتحة للصورة تذوب في التدرج */
@@ -61,9 +65,10 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 .cv-arr{width:56px;height:56px;border-radius:50%;border:2px solid var(--royal);display:flex;align-items:center;justify-content:center}
 .cv-arr svg{width:28px;height:28px}
 .tbi{display:flex;flex-direction:column;align-items:stretch}
-.ln{font-family:var(--h);font-weight:700;font-size:68px;line-height:1.32;white-space:nowrap;text-align:center;color:var(--navy)}
+.ln{font-family:var(--h);font-weight:700;font-size:60px;line-height:1.32;white-space:nowrap;text-align:center;color:var(--navy)}
 .ln .k{display:inline-block}
 .ln.hi .k{color:var(--royal)}
+.sub{font-family:var(--h);font-weight:400;font-size:36px;color:#2F5089;text-align:center;margin-top:26px}
 .swipe{left:50%;transform:translateX(-50%);bottom:150px;z-index:3;display:flex;align-items:center;gap:18px;padding:10px 30px 10px 12px;border-radius:999px;
   font-family:var(--h);font-weight:600;font-size:30px;color:#fff;background:rgba(7,21,48,.55);border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(20px)}
 .swipe .a{order:2;width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
@@ -79,7 +84,6 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 <!-- ================= 1. الغلاف ================= -->
 <section class="slide" id="s1">
   <div class="cut" style="top:470px;height:970px;background-image:url(ai/cover.jpg);background-size:auto 1100px;background-position:center 85%"></div>
-  <div class="pill">1/6</div>
   <img class="logo" src="assets/logo-navy-full.png" alt="رام">
   <div class="cv-card">
     <div class="cv-top">
@@ -88,8 +92,8 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
     </div>
     <div class="tbi">
       <div class="ln"><span class="k">هل نحن أمام حرب اغتيالات</span></div>
-      <div class="ln hi"><span class="k">أم استراتيجية لإعادة تشكيل</span></div>
-      <div class="ln"><span class="k">الواقع الأمني في غزة؟</span></div>
+      <div class="ln hi fit"><span class="k">أم استراتيجية</span></div>
+      <div class="sub">لإعادة تشكيل الواقع الأمني في غزة؟</div>
     </div>
   </div>
   <div class="swipe"><span>اسحب الآن</span><span class="a"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -99,7 +103,6 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 <!-- ================= 2 ================= -->
 <section class="slide" id="s2">
   <div class="cut" style="top:860px;height:600px;background-image:url(ai/s2.jpg);background-size:auto 760px;background-position:center 75%"></div>
-  <div class="pill">2/6</div>
   <img class="logo" src="assets/logo-navy-full.png" alt="رام">
   <div class="panel" style="top:200px">
     <div class="ttl">من اغتيال الأشخاص إلى تفكيك المنظومات</div>
@@ -112,7 +115,6 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 <!-- ================= 3 ================= -->
 <section class="slide" id="s3">
   <div class="cut" style="top:840px;height:620px;background-image:url(ai/s3.jpg);background-size:auto 700px;background-position:center 60%"></div>
-  <div class="pill">3/6</div>
   <img class="logo" src="assets/logo-navy-full.png" alt="رام">
   <div class="panel" style="top:200px">
     <div class="ttl">الاغتيال بوصفه رسالة استخبارية ونفسية</div>
@@ -124,7 +126,6 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 
 <!-- ================= 4 ================= -->
 <section class="slide" id="s4">
-  <div class="pill">4/6</div>
   <img class="logo" src="assets/logo-navy-full.png" alt="رام">
   <div class="panel" style="top:200px">
     <div class="ttl">صناعة الفراغ الأمني وإعادة تشكيل المجتمع</div>
@@ -137,8 +138,7 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 
 <!-- ================= 5 ================= -->
 <section class="slide" id="s5">
-  <div class="cut" style="top:820px;height:640px;background-image:url(ai/s5.jpg);background-size:auto 680px;background-position:center 70%"></div>
-  <div class="pill">5/6</div>
+  <div style="position:absolute;left:48px;right:48px;bottom:130px;height:360px;border-radius:40px;overflow:hidden;background:url(ai/s5.jpg) center 45%/cover;box-shadow:0 22px 50px rgba(16,42,98,.30)"></div>
   <img class="logo" src="assets/logo-navy-full.png" alt="رام">
   <div class="panel" style="top:200px">
     <div class="ttl">استهداف البدائل ومنع إعادة بناء القيادة</div>
@@ -150,8 +150,7 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
 
 <!-- ================= 6 ================= -->
 <section class="slide" id="s6">
-  <div class="cut" style="top:860px;height:600px;background-image:url(ai/s6.jpg);background-size:auto 700px;background-position:center 70%"></div>
-  <div class="pill">6/6</div>
+  <div style="position:absolute;left:48px;right:48px;bottom:130px;height:360px;border-radius:40px;overflow:hidden;background:url(ai/s6.jpg) center 62%/cover;box-shadow:0 22px 50px rgba(16,42,98,.30)"></div>
   <img class="logo" src="assets/logo-navy-full.png" alt="رام">
   <div class="panel" style="top:200px">
     <div class="ttl">النجاح التكتيكي لا يعني الانتصار الاستراتيجي</div>
@@ -172,7 +171,10 @@ body{background:#333;display:flex;flex-direction:column;align-items:center;gap:4
     while(sp.getBoundingClientRect().width<T-2&&g++<90){cnt[k%idx.length]++;k++;sp.textContent=build();}
     if(sp.getBoundingClientRect().width>T+2){cnt[(k-1)%idx.length]--;sp.textContent=build();}
   }
-  function cover(){document.querySelectorAll('.tbi').forEach(b=>{const s=[...b.querySelectorAll('.ln .k')];const w=s.map(x=>x.getBoundingClientRect().width);const T=Math.max(...w);s.forEach((x,i)=>{if(w[i]<T-4)stretchSpan(x,T);});});}
+  function cover(){document.querySelectorAll('.tbi').forEach(b=>{
+      const T0=Math.max(...[...b.querySelectorAll('.ln:not(.fit) .k')].map(x=>x.getBoundingClientRect().width));
+      b.querySelectorAll('.ln.fit .k').forEach(k=>{const base=parseFloat(getComputedStyle(k.parentElement).fontSize);const fs=Math.min(base*T0/k.getBoundingClientRect().width,base*1.28);k.parentElement.style.fontSize=fs+'px';k.parentElement.style.lineHeight='1.3';});
+      const s=[...b.querySelectorAll('.ln .k')];const w=s.map(x=>x.getBoundingClientRect().width);const T=Math.max(...w);s.forEach((x,i)=>{if(w[i]<T-4)stretchSpan(x,T);});});}
 
   // تبرير الفقرات بالكشيدة مع الحفاظ على الكلمات العريضة
   function para(el){
