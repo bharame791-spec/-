@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اقتباس أبو رغال</title>
+<style>
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-400.ttf);font-weight:400}
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-600.ttf);font-weight:600}
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-700.ttf);font-weight:700}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-400.ttf);font-weight:400}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-500.ttf);font-weight:500}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-600.ttf);font-weight:600}
+:root{--navy:#102A62;--night:#071530;--royal:#2F5089;--sky:#5D7FB8;--skyl:#8FA9D6;--steel:#939FAD;--silver:#E9EDF3;--h:"Readex",sans-serif;--b:"Plex",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;display:flex;justify-content:center;padding:40px 0;font-family:var(--b)}
+.slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(700px 520px at 18% 22%,rgba(93,127,184,.30),transparent 70%),
+             radial-gradient(900px 700px at 100% 100%,rgba(47,80,137,.35),transparent 70%),
+             linear-gradient(170deg,#0E2350 0%,#0A1A3E 50%,#071530 100%)}
+.slide > *{position:absolute}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.12;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* أقواس خلفية ناعمة */
+.arc{border-radius:50%;border:1.5px solid rgba(143,169,214,.10)}
+.glow{border-radius:50%;background:radial-gradient(closest-side,rgba(143,169,214,.12),transparent)}
+
+.photo{left:-60px;top:20px;width:760px;height:820px;background:url(photo/rami-portrait.jpg) 50% 30%/cover no-repeat;filter:brightness(.88) saturate(.8);
+  -webkit-mask:radial-gradient(50% 50% at 50% 44%,#000 40%,rgba(0,0,0,.6) 60%,transparent 78%);mask:radial-gradient(50% 50% at 50% 44%,#000 40%,rgba(0,0,0,.6) 60%,transparent 78%)}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(48% 50% at 50% 40%,rgba(7,21,48,0) 30%,rgba(10,26,62,.75) 100%),linear-gradient(180deg,rgba(16,42,98,.15),rgba(7,21,48,.3))}
+.bars{right:72px;top:96px;display:flex;gap:10px;direction:ltr}
+.bars i{width:16px;height:22px;background:var(--steel);opacity:.35}
+.bars i:nth-child(2){opacity:.7}.bars i:nth-child(3){background:#fff;opacity:1}.bars i:nth-child(4){opacity:.7}
+
+.qm{right:72px;top:290px;font-family:var(--h);font-weight:700;font-size:230px;line-height:.8;color:transparent;-webkit-text-stroke:3px var(--skyl);height:130px}
+.nameblk{right:72px;top:470px;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.nm{font-family:var(--h);font-weight:700;font-size:58px;line-height:1.25;white-space:nowrap}
+.nm .k{display:inline-block;background:linear-gradient(to left,#fff 0%,#C9D6EE 60%,#8FA9D6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em 0 .25em;margin:-.1em 0 -.25em}
+.rolewrap{display:flex;align-items:center;gap:16px;margin-top:22px}
+.rolewrap i{width:5px;height:40px;background:var(--sky);border-radius:3px}
+.role{font-family:var(--h);font-weight:400;font-size:32px;color:#E9EDF3;white-space:nowrap}
+
+.body{right:72px;left:72px;top:770px}
+.hd{font-family:var(--h);font-weight:700;font-size:37px;line-height:1.5;color:var(--skyl);margin-bottom:20px}
+.jp{font-family:var(--b);font-weight:400;font-size:30px;line-height:1.62;color:rgba(233,237,243,.92)}
+.jp b{font-weight:600;color:#fff}
+.jp .jl{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
+.jp .jl.last{text-align-last:right}
+.cl{font-family:var(--h);font-weight:400;font-size:30px;line-height:1.6;color:#C9D6EE;margin-top:22px}
+
+.logo{right:64px;bottom:48px;height:104px}
+.tag{left:64px;bottom:70px;border-radius:999px;padding:10px 28px 13px;font-family:var(--h);font-weight:400;font-size:26px;color:#fff;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);display:flex;gap:12px;align-items:center}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--skyl)}
+</style>
+</head>
+<body>
+<section class="slide" id="s1">
+  <div class="arc" style="left:-260px;top:-180px;width:1100px;height:1100px"></div>
+  <div class="arc" style="left:-120px;top:520px;width:1400px;height:1400px"></div>
+  <div class="glow" style="left:-100px;top:0;width:900px;height:900px"></div>
+  <div class="photo"></div>
+  <div class="bars"><i></i><i></i><i></i><i></i></div>
+  <div class="qm">”</div>
+  <div class="nameblk">
+    <div class="nm"><span class="k">رامي أبو زبيدة</span></div>
+    <div class="rolewrap"><span class="role">باحث ومحلل في الشأن العسكري</span><i></i></div>
+  </div>
+  <div class="body">
+    <div class="hd">قديماً دلّ أبو رِغال جيش أبرهة على طريق مكة، واليوم يدلّ بعضهم الاحتلال على طريق كسر إرادة شعبه!</div>
+    <div class="jp">لا يحتاج أبو رِغال اليوم إلى فيلٍ يقود جيشاً، ولا إلى صحراء يدلّ فيها الغزاة على الطريق؛ فقد ظهر بيننا من <b>يرتدي ربطات العنق،</b> ويتحدث بلغة السياسة، ويمنح الاحتلال غطاءً من داخل مؤسساته، ويصف مقاومة شعبه بالإرهاب، طمعاً في مقعد أو نفوذ <b>تحت قبة الكنيست الإسرائيلي.</b></div>
+    <div class="cl">تتغير الأزمنة والوجوه، لكن أبا رِغال يبقى حاضراً كلما تقدمت المصالح الشخصية على كرامة الوطن.</div>
+  </div>
+  <img class="logo" src="assets/logo-white-full.png" alt="رام">
+  <div class="tag"><i></i>اقتباس</div>
+</section>
+<script>
+(function(){
+  const CONNECT=/[بتثجحخسشصضطظعغفقكلمنهيئـ]/, AR=/[ؠ-ي]/;
+  function kashWord(w,n){for(let i=w.length-2;i>=1;i--){if(CONNECT.test(w[i])&&AR.test(w[i+1]))return w.slice(0,i+1)+'ـ'.repeat(n)+w.slice(i+1);}return null;}
+  function para(el){
+    const W=el.getBoundingClientRect().width;const toks=[];
+    el.childNodes.forEach(n=>{const b=n.nodeType===1;(n.textContent).split(/\s+/).filter(Boolean).forEach(t=>toks.push({t,b}));});
+    const html=a=>a.map(o=>o.b?'<b>'+o.t+'</b>':o.t).join(' ');
+    const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';el.appendChild(probe);
+    const lines=[];let cur=[];
+    toks.forEach(o=>{probe.innerHTML=html([...cur,o]);if(probe.getBoundingClientRect().width>W&&cur.length){lines.push(cur);cur=[o];}else cur.push(o);});
+    if(cur.length)lines.push(cur);el.innerHTML='';
+    lines.forEach((ln,li)=>{const d=document.createElement('span');d.className='jl'+(li==lines.length-1?' last':'');el.appendChild(d);
+      if(li==lines.length-1){d.innerHTML=html(ln);return;}
+      const p=document.createElement('span');p.style.cssText='display:inline-block;white-space:nowrap';d.appendChild(p);
+      const cand=ln.map((o,i)=>[o.t.length,i]).filter(x=>kashWord(ln[x[1]].t,1)).sort((a,b)=>b[0]-a[0]);
+      const idx=cand.slice(0,Math.max(2,Math.ceil(cand.length*.6))).map(x=>x[1]);const cnt=idx.map(()=>0);let k=0,g=0;
+      const build=()=>html(ln.map((o,i)=>{const j=idx.indexOf(i);return j>=0&&cnt[j]?{t:kashWord(o.t,cnt[j]),b:o.b}:o;}));
+      p.innerHTML=build();
+      while(idx.length&&g++<60){const i=k%idx.length;if(cnt[i]>=4)break;cnt[i]++;k++;p.innerHTML=build();if(p.getBoundingClientRect().width>W){cnt[i]--;p.innerHTML=build();break;}}
+      d.innerHTML=p.innerHTML;});
+  }
+  function fitName(){const n=document.querySelector('.nm .k'),t=document.querySelector('.role');if(!n||!t)return;const T=t.getBoundingClientRect().width;
+    const base=n.textContent.split(' ');let cnt=[0,0,0],k=0,g=0;const build=()=>base.map((w,i)=>cnt[i]?kashWord(w,cnt[i]):w).join(' ');
+    while(n.getBoundingClientRect().width<T-2&&g++<40){cnt[0]++;n.textContent=build();}
+    if(n.getBoundingClientRect().width>T+2){cnt[0]--;n.textContent=build();}}
+  document.fonts.ready.then(()=>{fitName();document.querySelectorAll('.jp').forEach(para);document.body.dataset.ready=1;});
+})();
+</script>
+
+</body>
+</html>
