@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اقتباس أبو رغال</title>
+<style>
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-400.ttf);font-weight:400}
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-600.ttf);font-weight:600}
+@font-face{font-family:"Readex";src:url(fonts/ReadexPro-700.ttf);font-weight:700}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-400.ttf);font-weight:400}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-500.ttf);font-weight:500}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSansArabic-600.ttf);font-weight:600}
+:root{--navy:#102A62;--night:#071530;--royal:#2F5089;--sky:#5D7FB8;--skyl:#8FA9D6;--steel:#939FAD;--silver:#E9EDF3;--h:"Readex",sans-serif;--b:"Plex",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;display:flex;justify-content:center;padding:40px 0;font-family:var(--b)}
+.slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(800px 600px at 15% 85%,rgba(47,80,137,.55),transparent 70%),linear-gradient(180deg,#0B1E48 0%,#071530 100%)}
+.slide > *{position:absolute}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.10;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.photo{left:0;right:0;top:0;height:900px;background:url(photo/rami.jpg) 58% 20%/auto 1000px no-repeat;
+  -webkit-mask:linear-gradient(180deg,#000 55%,transparent 98%);mask:linear-gradient(180deg,#000 55%,transparent 98%)}
+.photo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(7,21,48,.88) 0%,rgba(7,21,48,.45) 32%,rgba(7,21,48,0) 55%),
+  linear-gradient(180deg,rgba(7,21,48,.55) 0%,rgba(7,21,48,0) 20%),
+  linear-gradient(180deg,rgba(16,42,98,.25),rgba(16,42,98,.25))}
+
+.logo{right:64px;top:56px;height:128px;z-index:3}
+.tag{left:64px;top:68px;z-index:3;border-radius:999px;padding:10px 28px 13px;font-family:var(--h);font-weight:400;font-size:26px;color:#fff;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(20px);display:flex;gap:12px;align-items:center}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--skyl)}
+
+.name{right:64px;top:600px;z-index:3;text-align:right;padding-right:22px;border-right:5px solid var(--sky)}
+.name b{display:block;font-family:var(--h);font-weight:700;font-size:44px;line-height:1.2}
+.name span{font-family:var(--h);font-weight:400;font-size:26px;color:#C9D6EE}
+
+.panel{left:48px;right:48px;top:760px;z-index:2;border-radius:40px;padding:56px 50px 46px;
+  background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 22px 44px rgba(7,21,48,.45)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:linear-gradient(to bottom left,rgba(255,255,255,.75),rgba(255,255,255,.05) 50%,rgba(255,255,255,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.qm{position:absolute;right:44px;top:-56px;width:104px;height:104px;border-radius:24px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#5D7FB8,#2F5089 60%,#203f78);box-shadow:0 18px 36px rgba(7,21,48,.5),inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.qm span{font-family:var(--h);font-weight:700;font-size:120px;line-height:1;color:#fff;margin-top:62px}
+.jp{font-family:var(--b);font-weight:400;font-size:29px;line-height:1.62;color:rgba(233,237,243,.88)}
+.jp b{font-weight:600;color:#fff}
+.jp .jl{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
+.jp .jl.last{text-align-last:right}
+.punch{font-family:var(--h);font-weight:700;font-size:42px;line-height:1.45;color:#fff;margin:30px 0 26px;padding-right:24px;border-right:4px solid var(--skyl)}
+.punch em{font-style:normal;color:var(--skyl)}
+.close{font-family:var(--h);font-weight:400;font-size:30px;line-height:1.55;color:#C9D6EE}
+.foot{left:64px;right:64px;bottom:46px;z-index:3;display:flex;justify-content:space-between;font-family:var(--h);font-size:22px;color:var(--steel)}
+</style>
+</head>
+<body>
+<section class="slide" id="s1">
+  <div class="photo"></div>
+  <img class="logo" src="assets/logo-white-full.png" alt="رام">
+  <div class="tag"><i></i>اقتباس</div>
+  <div class="name"><b>رامي أبو زبيدة</b><span>باحث ومحلل في الشأن العسكري</span></div>
+
+  <div class="panel">
+    <div class="qm"><span>”</span></div>
+    <div class="jp">لا يحتاج أبو رِغال اليوم إلى فيلٍ يقود جيشاً، ولا إلى صحراء يدلّ فيها الغزاة على الطريق؛ فقد ظهر بيننا من <b>يرتدي ربطات العنق،</b> ويتحدث بلغة السياسة، ويمنح الاحتلال غطاءً من داخل مؤسساته، ويصف مقاومة شعبه بالإرهاب، طمعاً في مقعد أو نفوذ <b>تحت قبة الكنيست الإسرائيلي.</b></div>
+    <div class="punch">قديماً دلّ أبو رِغال جيش أبرهة على طريق مكة، واليوم يدلّ بعضهم الاحتلال <em>على طريق كسر إرادة شعبه!</em></div>
+    <div class="close">تتغير الأزمنة والوجوه، لكن أبا رِغال يبقى حاضراً كلما تقدمت المصالح الشخصية على كرامة الوطن.</div>
+  </div>
+</section>
+<script>
+(function(){
+  const CONNECT=/[بتثجحخسشصضطظعغفقكلمنهيئـ]/, AR=/[ؠ-ي]/;
+  function kashWord(w,n){for(let i=w.length-2;i>=1;i--){if(CONNECT.test(w[i])&&AR.test(w[i+1]))return w.slice(0,i+1)+'ـ'.repeat(n)+w.slice(i+1);}return null;}
+  function para(el){
+    const W=el.getBoundingClientRect().width;const toks=[];
+    el.childNodes.forEach(n=>{const b=n.nodeType===1;(n.textContent).split(/\s+/).filter(Boolean).forEach(t=>toks.push({t,b}));});
+    const html=a=>a.map(o=>o.b?'<b>'+o.t+'</b>':o.t).join(' ');
+    const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';el.appendChild(probe);
+    const lines=[];let cur=[];
+    toks.forEach(o=>{probe.innerHTML=html([...cur,o]);if(probe.getBoundingClientRect().width>W&&cur.length){lines.push(cur);cur=[o];}else cur.push(o);});
+    if(cur.length)lines.push(cur);el.innerHTML='';
+    lines.forEach((ln,li)=>{const d=document.createElement('span');d.className='jl'+(li==lines.length-1?' last':'');el.appendChild(d);
+      if(li==lines.length-1){d.innerHTML=html(ln);return;}
+      const p=document.createElement('span');p.style.cssText='display:inline-block;white-space:nowrap';d.appendChild(p);
+      const cand=ln.map((o,i)=>[o.t.length,i]).filter(x=>kashWord(ln[x[1]].t,1)).sort((a,b)=>b[0]-a[0]);
+      const idx=cand.slice(0,Math.max(2,Math.ceil(cand.length*.6))).map(x=>x[1]);const cnt=idx.map(()=>0);let k=0,g=0;
+      const build=()=>html(ln.map((o,i)=>{const j=idx.indexOf(i);return j>=0&&cnt[j]?{t:kashWord(o.t,cnt[j]),b:o.b}:o;}));
+      p.innerHTML=build();
+      while(idx.length&&g++<60){const i=k%idx.length;if(cnt[i]>=4)break;cnt[i]++;k++;p.innerHTML=build();if(p.getBoundingClientRect().width>W){cnt[i]--;p.innerHTML=build();break;}}
+      d.innerHTML=p.innerHTML;});
+  }
+  document.fonts.ready.then(()=>{document.querySelectorAll('.jp').forEach(para);document.body.dataset.ready=1;});
+})();
+</script>
+</body>
+</html>
