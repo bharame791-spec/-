@@ -43,8 +43,8 @@ body{background:#333;display:flex;justify-content:center;padding:40px 0;font-fam
 .hd{font-family:var(--h);font-weight:700;font-size:37px;line-height:1.5;color:var(--skyl);margin-bottom:20px}
 .jp{font-family:var(--b);font-weight:400;font-size:30px;line-height:1.62;color:rgba(233,237,243,.92)}
 .jp b{font-weight:600;color:#fff}
-.jp .jl{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
-.jp .jl.last{text-align-last:right}
+.jl{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
+.jl.last{text-align-last:right}
 .cl{font-family:var(--h);font-weight:400;font-size:30px;line-height:1.6;color:#C9D6EE;margin-top:22px}
 
 .logo{right:64px;bottom:48px;height:104px}
@@ -99,7 +99,7 @@ body{background:#333;display:flex;justify-content:center;padding:40px 0;font-fam
     const base=n.textContent.split(' ');let cnt=[0,0,0],k=0,g=0;const build=()=>base.map((w,i)=>cnt[i]?kashWord(w,cnt[i]):w).join(' ');
     while(n.getBoundingClientRect().width<T-2&&g++<40){cnt[0]++;n.textContent=build();}
     if(n.getBoundingClientRect().width>T+2){cnt[0]--;n.textContent=build();}}
-  document.fonts.ready.then(()=>{fitName();document.querySelectorAll('.jp').forEach(para);document.body.dataset.ready=1;});
+  document.fonts.ready.then(()=>{fitName();document.querySelectorAll('.jp,.hd,.cl').forEach(para);document.body.dataset.ready=1;});
 })();
 </script>
 
