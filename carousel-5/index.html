@@ -61,6 +61,19 @@ body{background:#222;display:flex;flex-direction:column;align-items:center;gap:4
 .ln{font-family:var(--h);font-weight:700;line-height:1.3;white-space:nowrap;text-align:right}
 .ln .k{display:inline-block}
 .sub{font-family:var(--h);font-weight:400;font-size:38px;line-height:1.5;color:#D4E1F7;margin-top:18px;text-align:right}
+
+/* شرائح داكنة بصورة واقعية مدموجة */
+.dk{background:linear-gradient(180deg,#1A2F5E 0%,#14264F 60%,#0E1D3E 100%)}
+.ph{left:0;right:0;background-size:cover;background-repeat:no-repeat;filter:saturate(.7) contrast(1.05) brightness(.95);z-index:0}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,47,94,.25),rgba(20,38,79,.25));mix-blend-mode:multiply}
+.ph.top{top:0;height:780px;-webkit-mask:linear-gradient(180deg,#000 50%,transparent 100%);mask:linear-gradient(180deg,#000 50%,transparent 100%)}
+.ph.bot{bottom:0;height:760px;-webkit-mask:linear-gradient(0deg,#000 45%,transparent 100%);mask:linear-gradient(0deg,#000 45%,transparent 100%)}
+.dk .logoT{z-index:6}
+.dk .arr{left:var(--m);right:auto;bottom:56px}
+.dk .q{color:#fff;border-right-color:var(--acc);font-size:40px}
+.dk .stats{background:rgba(7,21,48,.45)}
+.dk .blk{text-shadow:0 2px 18px rgba(8,18,45,.55)}
+#s2 .ph.top{height:620px}
 </style></head>
 <body>
 <section class="slide" id="s1">
@@ -76,57 +89,59 @@ body{background:#222;display:flex;flex-direction:column;align-items:center;gap:4
     <div class="by w"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
   </div>
 </section>
-<section class="slide" id="s2">
-  <div class="blk" style="top:96px">
+<section class="slide dk" id="s2">
+  <div class="ph top" style="background-image:url(real/s2.jpg);background-position:center 40%"></div>
+  <img class="logoT" src="assets/logo-white-full.png" alt="رام">
+  <div class="blk" style="bottom:150px">
     <div class="hd"><div class="no">01</div><div class="ttl">استنزاف بنية المقاومة</div></div>
-    <div class="jp">اغتيال نافذ صبيح، يأتي في إطار <b>استراتيجية إسرائيلية</b> تستهدف استنزاف بنية المقاومة وضرب كوادرها وخبراتها. ووفق المعطيات المتداولة، فإنه القائد العام الخامس خلال الحرب، والثالث خلال الهدنة، وواحد من <b>سبعة قادة في المجلس العسكري</b> طالتهم عمليات الاغتيال خلال فترة الهدنة وحدها.</div>
-    <div class="stats">
+    <div class="jp">اغتيال نافذ صبيح، يأتي في إطار <b>استراتيجية إسرائيلية</b> تستهدف استنزاف بنية المقاومة وضرب كوادرها وخبراتها. ووفق المعطيات المتداولة، فإنه القائد العام الخامس خلال الحرب، والثالث خلال الهدنة، وواحد من <b>سبعة قادة في المجلس العسكري</b> طالتهم عمليات الاغتيال خلال فترة الهدنة وحدها.</div><div class="stats">
       <div><b>5</b><span>القائد العام الخامس<br>خلال الحرب</span></div>
       <div><b>3</b><span>الثالث<br>خلال الهدنة</span></div>
       <div><b>7</b><span>قادة من المجلس العسكري<br>خلال الهدنة</span></div>
     </div>
     <div class="by w"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
   </div>
-  <img class="cut" src="cut/s2.png" style="left:150px;top:1020px;width:780px">
-  <img class="logo" src="assets/logo-white-full.png" alt="رام"><div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </section>
-<section class="slide" id="s3">
-  <div class="card" style="top:96px;padding-bottom:340px">
+<section class="slide dk" id="s3">
+  <div class="ph bot" style="background-image:url(real/s3.jpg);background-position:center 55%"></div>
+  <img class="logoT" src="assets/logo-white-full.png" alt="رام">
+  <div class="blk" style="top:220px">
     <div class="hd"><div class="no">02</div><div class="ttl">ضرب منظومة القيادة</div></div>
     <div class="jp">نحن أمام استنزاف يتجاوز القيادات العسكرية إلى <b>مئات القادة والعناصر،</b> فضلًا عن استهداف شخصيات أمنية وحكومية وسياسية. وهذا يعني أن الاحتلال لا يسعى فقط إلى تغييب الأفراد، بل إلى <b>إرباك منظومة القيادة والتنسيق،</b> وضرب الخبرة المتراكمة، وإعاقة قدرة المقاومة على إعادة ترتيب صفوفها وتعويض خسائرها.</div>
-    <div class="by"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
+    <div class="by w"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
   </div>
-  <img class="cut" src="cut/s3.png" style="left:320px;top:880px;width:440px">
-  <img class="logo" src="assets/logo-white-full.png" alt="رام"><div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </section>
-<section class="slide" id="s4">
-  <div class="blk" style="top:96px">
+<section class="slide dk" id="s4">
+  <div class="ph top" style="background-image:url(real/s4.jpg);background-position:center 45%"></div>
+  <img class="logoT" src="assets/logo-white-full.png" alt="رام">
+  <div class="blk" style="bottom:150px">
     <div class="hd"><div class="no">03</div><div class="ttl">اغتيالات تحت الهدنة</div></div>
     <div class="jp">الأخطر أن هذه العمليات تجري <b>في ظل اتفاق وقف إطلاق النار؛</b> فإسرائيل تواصل الاغتيالات والاستهدافات والخروقات، نحن أمام <b>طرف يواصل فرض الوقائع بالقوة،</b> وطرف يتمسك بالاتفاق، في ظل غياب آليات فاعلة تلزم الاحتلال بوقف انتهاكاته.</div>
     <div class="by w"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
   </div>
-  <div class="frame" style="top:880px;height:340px"><div class="big" style="font-size:250px;top:20px">هدنة</div></div>
-  <img class="cut" src="cut/s4.png" style="left:400px;top:760px;height:520px">
-  <img class="logo" src="assets/logo-white-full.png" alt="رام"><div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </section>
-<section class="slide" id="s5">
-  <div class="card" style="top:96px;padding-bottom:280px">
+<section class="slide dk" id="s5">
+  <div class="ph top" style="background-image:url(real/s5.jpg);background-position:center 20%"></div>
+  <img class="logoT" src="assets/logo-white-full.png" alt="رام">
+  <div class="blk" style="bottom:150px">
     <div class="hd"><div class="no">04</div><div class="ttl">منظومة استخبارية</div></div>
     <div class="jp">هذا الاستنزاف يتكامل مع <b>منظومة استخبارية واسعة</b> أخضع الاحتلال قطاع غزة لها، من الاستطلاع الجوي والطائرات المسيّرة والتقنيات الرقمية، إلى المصادر البشرية والعملاء والمجموعات المحلية المتعاونة. ويستفيد الاحتلال من <b>الغطاء السياسي والعسكري الأميركي،</b> ومن غياب ضغوط دولية فاعلة، لمواصلة هذه العمليات رغم استمرار الحديث عن التهدئة.</div>
-    <div class="by"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
+    <div class="by w"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
   </div>
-  <img class="cut" src="cut/s5.png" style="left:190px;top:1010px;width:700px">
-  <img class="logo" src="assets/logo-white-full.png" alt="رام"><div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="arr"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#102A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </section>
-<section class="slide" id="s6">
-  <div class="card" style="top:96px;padding-bottom:300px">
+<section class="slide dk" id="s6">
+  <div class="ph top" style="background-image:url(real/s6.jpg);background-position:center 30%"></div>
+  <img class="logoT" src="assets/logo-white-full.png" alt="رام">
+  <div class="blk" style="bottom:150px">
     <div class="hd"><div class="no">05</div><div class="ttl">الاغتيال ليس نصراً</div></div>
-    <div class="jp">لكن يجب التمييز بين <b>النجاح في اغتيال قائد</b> وتحقيق <b>النصر الاستراتيجي؛</b> فاستهداف القيادات قد يوجه ضربات ثقيلة لبنية المقاومة، لكنه لا يعني بالضرورة تفكيكها أو إنهاء قدرتها على الاستمرار.</div>
-    <div class="q">والسؤال اليوم: ما قيمة اتفاق وقف إطلاق النار إذا كان لا يمنع الاغتيالات، ولا يحمي الكوادر، ولا يضع حدًا لخروقات الاحتلال؟</div>
-    <div class="by"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
+    <div class="jp">لكن يجب التمييز بين <b>النجاح في اغتيال قائد</b> وتحقيق <b>النصر الاستراتيجي؛</b> فاستهداف القيادات قد يوجه ضربات ثقيلة لبنية المقاومة، لكنه لا يعني بالضرورة تفكيكها أو إنهاء قدرتها على الاستمرار.</div><div class="q">والسؤال اليوم: ما قيمة اتفاق وقف إطلاق النار إذا كان لا يمنع الاغتيالات، ولا يحمي الكوادر، ولا يضع حدًا لخروقات الاحتلال؟</div>
+    <div class="by w"><span class="av"></span><div><b>د. رامي أبو زبيدة</b><span>باحث في الشأن العسكري والأمني</span></div></div>
   </div>
-  <img class="cut" src="cut/s6.png" style="left:440px;top:880px;height:560px">
-  <img class="logo" src="assets/logo-white-full.png" alt="رام">
+  
 </section>
 <script>
 (function(){
